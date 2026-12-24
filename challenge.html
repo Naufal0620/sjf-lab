@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FAFAFA" />
+  <link rel="preconnect" href="https://unpkg.com" />
+  <title>Challenge — SJF LAB</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar-nav" aria-label="Navigasi Utama">
+      <div class="sidebar-brand">
+        <div class="brand-monogram">SJF</div>
+        <div>
+          <div class="sidebar-title">SJF LAB</div>
+          <div class="sidebar-sub">CPU Scheduler</div>
+        </div>
+      </div>
+      <a class="nav-btn" href="index.html" style="text-decoration:none;margin-bottom:4px;">
+        <i data-lucide="arrow-left" style="width:17px;height:17px;"></i>
+        <span>Kembali</span>
+      </a>
+      <nav class="sidebar-links" id="challenge-sidebar-list" aria-label="Daftar Soal"></nav>
+      <div class="sidebar-progress">
+        <div class="sidebar-progress-head">
+          <span>Progress Challenge</span>
+          <span id="challenge-progress-label">0/5</span>
+        </div>
+        <div class="topbar-progress-track">
+          <div class="topbar-progress-fill" id="challenge-progress-fill"></div>
+        </div>
+      </div>
+    </aside>
+
+    <nav class="bottom-nav" aria-label="Navigasi Mobile">
+      <a class="nav-btn" href="index.html" style="text-decoration:none;"><i data-lucide="layout-dashboard" style="width:18px;height:18px;"></i><span>Dashboard</span></a>
+      <a class="nav-btn" href="learning.html" style="text-decoration:none;"><i data-lucide="book-open" style="width:18px;height:18px;"></i><span>Belajar</span></a>
+      <a class="nav-btn" href="lab.html" style="text-decoration:none;"><i data-lucide="flask-conical" style="width:18px;height:18px;"></i><span>Lab</span></a>
+      <a class="nav-btn active" href="challenge.html" style="text-decoration:none;"><i data-lucide="trophy" style="width:18px;height:18px;"></i><span>Challenge</span></a>
+    </nav>
+
+    <main class="main">
+      <section id="page-challenge" class="page active">
+        <div class="page-header" style="border-bottom:none;padding-bottom:0;margin-bottom:16px;">
+          <div class="module-dots" id="challenge-dots" style="justify-content:center;margin-bottom:14px;"></div>
+          <h2 id="challenge-page-title">Challenge</h2>
+        </div>
+        <div class="learning-card-fixed" id="challenge-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="challenge-complete-modal" class="modal-backdrop" onclick="if(event.target===this)closeChallengeCompleteModal()" aria-hidden="true">
+    <div class="modal-dialog completion-dialog" role="dialog" aria-modal="true" aria-labelledby="challenge-complete-title">
+      <div class="modal-body completion-modal-body">
+        <div class="completion-visual" aria-hidden="true">
+          <span class="completion-ring"></span>
+          <span class="completion-icon"><i data-lucide="trophy" style="width:34px;height:34px;"></i></span>
+        </div>
+        <p class="completion-eyebrow">Pembelajaran Selesai</p>
+        <h3 id="challenge-complete-title" class="completion-title">Selamat, kamu telah menyelesaikan pembelajaran di website ini!</h3>
+        <p class="completion-desc">Kamu sudah menyelesaikan seluruh modul belajar dan semua challenge SJF Non-Preemptive. Kamu bisa kembali ke Dashboard atau meninjau materi kapan saja.</p>
+        <div class="completion-actions">
+          <a class="btn btn-primary btn-icon" href="index.html"><span>Kembali ke Dashboard</span></a>
+          <button class="btn btn-secondary" onclick="closeChallengeCompleteModal()">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/pages/challenge.js"></script>
+  <script>
+    if (window.lucide && typeof lucide.createIcons === 'function') lucide.createIcons();
+    if (typeof renderChallenge === 'function') renderChallenge();
+  </script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FAFAFA" />
+  <link rel="preconnect" href="https://unpkg.com" />
+  <title>Simulation Lab — SJF LAB</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar-nav" aria-label="Navigasi Utama">
+      <div class="sidebar-brand">
+        <div class="brand-monogram">SJF</div>
+        <div>
+          <div class="sidebar-title">SJF LAB</div>
+          <div class="sidebar-sub">CPU Scheduler</div>
+        </div>
+      </div>
+      <nav class="sidebar-links">
+      <a class="nav-btn" href="index.html" style="text-decoration:none;"><i data-lucide="layout-dashboard" style="width:17px;height:17px;"></i><span>Dashboard</span></a>
+      <a class="nav-btn" href="learning.html" style="text-decoration:none;"><i data-lucide="book-open" style="width:17px;height:17px;"></i><span>Belajar</span></a>
+      <a class="nav-btn active" href="lab.html" style="text-decoration:none;"><i data-lucide="flask-conical" style="width:17px;height:17px;"></i><span>Lab</span></a>
+      <a class="nav-btn" href="challenge.html" style="text-decoration:none;"><i data-lucide="trophy" style="width:17px;height:17px;"></i><span>Challenge</span></a>
+      </nav>
+      <div class="sidebar-progress">
+        <div class="sidebar-progress-head">
+          <span>Progress Belajar</span>
+          <span id="progress-label">0/5</span>
+        </div>
+        <div class="topbar-progress-track">
+          <div class="topbar-progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </aside>
+
+    <nav class="bottom-nav" aria-label="Navigasi Mobile">
+      <a class="nav-btn" href="index.html" style="text-decoration:none;"><i data-lucide="layout-dashboard" style="width:18px;height:18px;"></i><span>Dashboard</span></a>
+      <a class="nav-btn" href="learning.html" style="text-decoration:none;"><i data-lucide="book-open" style="width:18px;height:18px;"></i><span>Belajar</span></a>
+      <a class="nav-btn active" href="lab.html" style="text-decoration:none;"><i data-lucide="flask-conical" style="width:18px;height:18px;"></i><span>Lab</span></a>
+      <a class="nav-btn" href="challenge.html" style="text-decoration:none;"><i data-lucide="trophy" style="width:18px;height:18px;"></i><span>Challenge</span></a>
+    </nav>
+
+    <main class="main">
+    <section id="page-lab" class="page active">
+      <div class="page-header">
+        <h2>Simulation Lab</h2>
+        <p>Tambah, ubah, atau hapus proses untuk melihat Gantt Chart (termasuk CPU Idle) dan metrik SJF.</p>
+      </div>
+
+      <div class="section-block">
+        <div class="card-title">Daftar Proses</div>
+        <div class="input-row" style="justify-content:space-between;align-items:flex-end;gap:14px;">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;">
+            <div class="field">
+              <label for="input-id">ID Proses</label>
+              <input type="text" id="input-id" placeholder="P1…" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="input-at">Arrival Time (AT)</label>
+              <input type="number" id="input-at" min="0" value="0" />
+            </div>
+            <div class="field">
+              <label for="input-bt">Burst Time (BT)</label>
+              <input type="number" id="input-bt" min="1" value="3" />
+            </div>
+            <button class="btn btn-primary btn-icon" onclick="addProcess()"><i data-lucide="plus"></i><span>Tambah Proses</span></button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-left:auto;">
+            <button class="btn btn-secondary btn-icon" onclick="randomizeProcesses()"><i data-lucide="shuffle"></i><span>Acak</span></button>
+            <button class="btn btn-secondary btn-icon" onclick="resetProcesses()"><i data-lucide="rotate-ccw"></i><span>Reset Default</span></button>
+            <button class="btn btn-danger btn-icon" onclick="clearProcesses()"><i data-lucide="trash-2"></i><span>Hapus Semua</span></button>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Arrival Time (AT)</th>
+              <th>Burst Time (BT)</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="process-table-body"></tbody>
+        </table>
+      </div>
+
+      <div class="section-block">
+        <div class="card-title" style="justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <span>Gantt Chart & Ringkasan Metrik</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-secondary btn-icon" onclick="openLiveModal()"><i data-lucide="play-circle"></i><span>Live Sim</span></button>
+            <button class="btn btn-secondary btn-icon" onclick="openAnalyticsModal()"><i data-lucide="bar-chart-3"></i><span>Analytics</span></button>
+            <button class="btn btn-secondary btn-icon" onclick="openLabDetailModal()"><i data-lucide="list-tree"></i><span>Detail</span></button>
+          </div>
+        </div>
+        <div class="gantt-wrap">
+          <div id="gantt-bar" class="gantt-bar"></div>
+          <div id="gantt-times" class="gantt-times"></div>
+        </div>
+
+        <div class="grid-4" style="margin-top: 20px;">
+          <div class="stat-box">
+            <div class="label">Avg Turnaround (TAT)</div>
+            <div class="value" id="stat-avg-tat">0.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Avg Waiting (WT)</div>
+            <div class="value" id="stat-avg-wt">0.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Avg Response (RT)</div>
+            <div class="value" id="stat-avg-rt">0.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">CPU Utilization</div>
+            <div class="value" id="stat-cpu-util">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="lab-live-modal" class="modal-backdrop" onclick="if(event.target===this)closeLiveModal()">
+        <div class="modal-dialog">
+          <div class="modal-header" style="justify-content:space-between;">
+            <strong style="font-size:16px;">Live Simulation</strong>
+            <button class="btn btn-secondary modal-close-btn" onclick="closeLiveModal()" aria-label="Tutup"><i data-lucide="x"></i></button>
+          </div>
+          <div class="modal-body">
+            <div class="card-title" style="justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:4px;">
+              <label class="predict-toggle">
+                <input type="checkbox" id="live-predict-toggle" onchange="togglePredictMode(this.checked)" />
+                <span>Tebak Proses Berikutnya</span>
+              </label>
+              <span class="badge" id="live-time-badge">T = 0</span>
+            </div>
+            <div class="live-status" style="justify-content:space-between;margin-bottom:0;">
+              <div style="display:flex;align-items:center;gap:28px;flex-wrap:wrap;">
+                <div>
+                  <div style="font-size:12px;color:var(--text-secondary);margin-bottom:2px;">Proses Aktif</div>
+                  <div id="live-current-proc" style="font-size:20px;font-weight:700;font-family:var(--font-mono);">-</div>
+                </div>
+                <div>
+                  <div style="font-size:12px;color:var(--text-secondary);margin-bottom:4px;">Detail Proses</div>
+                  <div id="live-proc-meta" class="meta-badges">
+                    <span class="meta-badge">AT <b>-</b></span>
+                    <span class="meta-badge">BT <b>-</b></span>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-primary" id="btn-live-play" onclick="livePlay()">Play</button>
+                <button class="btn btn-secondary" onclick="livePause()">Pause</button>
+                <button class="btn btn-secondary" onclick="liveStep()">Step</button>
+                <button class="btn btn-danger" onclick="liveReset()">Reset</button>
+              </div>
+            </div>
+            <div id="live-reason" class="auto-interpret" style="margin-top:0;">
+              Tekan <strong>Play</strong> atau <strong>Step</strong> untuk memulai simulasi.
+            </div>
+            <div id="live-predict-box" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="lab-analytics-modal" class="modal-backdrop" onclick="if(event.target===this)closeAnalyticsModal()">
+        <div class="modal-dialog">
+          <div class="modal-header" style="justify-content:space-between;">
+            <strong style="font-size:16px;">Analytics & Efisiensi CPU</strong>
+            <button class="btn btn-secondary modal-close-btn" onclick="closeAnalyticsModal()" aria-label="Tutup"><i data-lucide="x"></i></button>
+          </div>
+          <div class="modal-body">
+            <div>
+              <div class="card-title" style="margin-bottom:10px;">Waiting Time (WT) & Turnaround Time (TAT)</div>
+              <div id="analytics-wt-chart"></div>
+              <div id="analytics-wt-interpret" class="auto-interpret"></div>
+            </div>
+            <div>
+              <div class="card-title" style="margin-bottom:10px;">Efisiensi CPU (Busy vs Idle)</div>
+              <div id="analytics-cpu-chart"></div>
+              <div id="analytics-cpu-interpret" class="auto-interpret"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="lab-detail-modal" class="modal-backdrop" onclick="if(event.target===this)closeLabDetailModal()">
+        <div class="modal-dialog">
+          <div class="modal-header">
+            <strong style="font-size:16px;">Detail Simulasi: Why This Process? & Tabel Hasil</strong>
+            <button class="btn btn-secondary modal-close-btn" onclick="closeLabDetailModal()" aria-label="Tutup"><i data-lucide="x"></i></button>
+          </div>
+          <div class="modal-body">
+            <div>
+              <div class="card-title" style="margin-bottom:10px;">
+                <span>Why This Process?</span>
+                <span class="badge">Keputusan CPU</span>
+              </div>
+              <div id="lab-why-list" class="why-list"></div>
+            </div>
+            <div>
+              <div class="card-title" style="margin-bottom:10px;">Tabel Hasil Perhitungan</div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Proses</th>
+                    <th>AT</th>
+                    <th>BT</th>
+                    <th>CT</th>
+                    <th>TAT</th>
+                    <th>WT</th>
+                    <th>RT</th>
+                  </tr>
+                </thead>
+                <tbody id="metrics-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYTICS -->
+    </main>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/pages/live.js"></script>
+  <script src="js/pages/analytics.js"></script>
+  <script src="js/pages/lab.js"></script>
+  <script>
+    if (window.lucide && typeof lucide.createIcons === 'function') lucide.createIcons();
+    if (typeof updateProgressUI === 'function') updateProgressUI();
+    if (typeof renderProcessTable === 'function') renderProcessTable();
+    if (typeof recomputeAndRender === 'function') recomputeAndRender();
+    if (typeof renderLearningModule === 'function') renderLearningModule();
+    if (typeof renderAnalytics === 'function') renderAnalytics();
+    if (typeof liveReset === 'function') liveReset();
+  </script>
+</body>
+</html>
+
+
+
+
+

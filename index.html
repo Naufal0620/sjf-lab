@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FAFAFA" />
+  <link rel="preconnect" href="https://unpkg.com" />
+  <title>Dashboard — SJF LAB</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar-nav" aria-label="Navigasi Utama">
+      <div class="sidebar-brand">
+        <div class="brand-monogram">SJF</div>
+        <div>
+          <div class="sidebar-title">SJF LAB</div>
+          <div class="sidebar-sub">CPU Scheduler</div>
+        </div>
+      </div>
+      <nav class="sidebar-links">
+        <a class="nav-btn active" href="index.html" style="text-decoration:none;"><i data-lucide="layout-dashboard" style="width:17px;height:17px;"></i><span>Dashboard</span></a>
+        <a class="nav-btn" href="learning.html" style="text-decoration:none;"><i data-lucide="book-open" style="width:17px;height:17px;"></i><span>Belajar</span></a>
+        <a class="nav-btn" href="lab.html" style="text-decoration:none;"><i data-lucide="flask-conical" style="width:17px;height:17px;"></i><span>Lab</span></a>
+        <a class="nav-btn" href="challenge.html" style="text-decoration:none;"><i data-lucide="trophy" style="width:17px;height:17px;"></i><span>Challenge</span></a>
+      </nav>
+      <div class="sidebar-progress">
+        <div class="sidebar-progress-head">
+          <span>Progress Belajar</span>
+          <span id="progress-label">0/5</span>
+        </div>
+        <div class="topbar-progress-track">
+          <div class="topbar-progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </aside>
+
+    <nav class="bottom-nav" aria-label="Navigasi Mobile">
+      <a class="nav-btn active" href="index.html" style="text-decoration:none;"><i data-lucide="layout-dashboard" style="width:18px;height:18px;"></i><span>Dashboard</span></a>
+      <a class="nav-btn" href="learning.html" style="text-decoration:none;"><i data-lucide="book-open" style="width:18px;height:18px;"></i><span>Belajar</span></a>
+      <a class="nav-btn" href="lab.html" style="text-decoration:none;"><i data-lucide="flask-conical" style="width:18px;height:18px;"></i><span>Lab</span></a>
+      <a class="nav-btn" href="challenge.html" style="text-decoration:none;"><i data-lucide="trophy" style="width:18px;height:18px;"></i><span>Challenge</span></a>
+    </nav>
+
+    <main class="main">
+      <section id="page-dashboard" class="page active">
+        <header class="dash-header">
+          <div>
+            <h2>SJF LAB</h2>
+            <p>Pembelajaran interaktif Non-Preemptive Shortest Job First CPU Scheduling.</p>
+          </div>
+        </header>
+
+        <div class="dash-progress-panel">
+          <div class="dash-panel-head">
+            <span>Progres Materi</span>
+            <span class="badge" id="dash-progress-badge">0/5 selesai</span>
+          </div>
+          <div class="progress-track" style="height:6px;margin-bottom:14px;">
+            <div class="progress-fill" id="dash-progress-fill"></div>
+          </div>
+          <p id="dash-next-step" class="dash-next-text">Berikutnya: <strong>Modul 1 · Konsep Dasar & Analogi</strong></p>
+          <div class="dash-mod-list" id="dash-module-list"></div>
+        </div>
+
+        <nav class="dash-quick-grid" aria-label="Ruang Kerja Lainnya">
+          <a class="dash-quick-item" href="lab.html">
+            <div class="dash-quick-head">
+              <span class="step-num">1</span>
+              <strong>Simulation Lab</strong>
+            </div>
+            <span>Atur proses, jalankan Live Simulation, lihat Gantt Chart, dan analisis performa.</span>
+          </a>
+          <a class="dash-quick-item" href="challenge.html">
+            <div class="dash-quick-head">
+              <span class="step-num">2</span>
+              <strong>Challenge</strong>
+            </div>
+            <span>Uji pemahaman perhitungan SJF dengan soal latihan.</span>
+          </a>
+        </nav>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/pages/dashboard.js"></script>
+  <script>
+    if (window.lucide && typeof lucide.createIcons === 'function') lucide.createIcons();
+    if (typeof updateProgressUI === 'function') updateProgressUI();
+  </script>
+</body>
+</html>
+
+

@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FAFAFA" />
+  <link rel="preconnect" href="https://unpkg.com" />
+  <title>Belajar — SJF LAB</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar-nav" aria-label="Navigasi Utama">
+      <div class="sidebar-brand">
+        <div class="brand-monogram">SJF</div>
+        <div>
+          <div class="sidebar-title">SJF LAB</div>
+          <div class="sidebar-sub">CPU Scheduler</div>
+        </div>
+      </div>
+      <a class="nav-btn" href="index.html" style="text-decoration:none;">
+        <i data-lucide="arrow-left" style="width:17px;height:17px;"></i>
+        <span>Kembali</span>
+      </a>
+      <nav class="sidebar-links" id="learning-sidebar-list" aria-label="Daftar Modul">
+      </nav>
+      <div class="sidebar-progress">
+        <div class="sidebar-progress-head">
+          <span>Progress Belajar</span>
+          <span id="progress-label">0/5</span>
+        </div>
+        <div class="topbar-progress-track">
+          <div class="topbar-progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </aside>
+
+    <nav class="bottom-nav" aria-label="Navigasi Mobile">
+      <a class="nav-btn" href="index.html" style="text-decoration:none;"><i data-lucide="layout-dashboard" style="width:18px;height:18px;"></i><span>Dashboard</span></a>
+      <a class="nav-btn active" href="learning.html" style="text-decoration:none;"><i data-lucide="book-open" style="width:18px;height:18px;"></i><span>Belajar</span></a>
+      <a class="nav-btn" href="lab.html" style="text-decoration:none;"><i data-lucide="flask-conical" style="width:18px;height:18px;"></i><span>Lab</span></a>
+      <a class="nav-btn" href="challenge.html" style="text-decoration:none;"><i data-lucide="trophy" style="width:18px;height:18px;"></i><span>Challenge</span></a>
+    </nav>
+
+    <main class="main">
+    <section id="page-learning" class="page active">
+      <div class="page-header" style="margin-bottom:16px;padding-bottom:16px;">
+        <div class="module-dots" id="learning-module-dots" style="justify-content:center;margin-bottom:28px;"></div>
+        <h2 id="learning-page-title">Modul Belajar</h2>
+      </div>
+      <div class="learning-card-fixed" id="learning-module-container"></div>
+    </section>
+
+    <!-- LIVE SIMULATION -->
+    </main>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/pages/learning.js"></script>
+  <script>
+    if (window.lucide && typeof lucide.createIcons === 'function') lucide.createIcons();
+    if (typeof updateProgressUI === 'function') updateProgressUI();
+    if (typeof renderProcessTable === 'function') renderProcessTable();
+    if (typeof recomputeAndRender === 'function') recomputeAndRender();
+    if (typeof renderLearningModule === 'function') renderLearningModule();
+    if (typeof renderAnalytics === 'function') renderAnalytics();
+    if (typeof liveReset === 'function') liveReset();
+  </script>
+</body>
+</html>
+
+
+
+
